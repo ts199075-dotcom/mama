@@ -1,0 +1,6 @@
+{
+  "name": "عيد ميلاد تاسوني فيبي",
+  "description": "موقع تفاعلي ثلاثي الأبعاد للاحتفاء بعيد ميلاد أغلى أم، تاسوني فيبي، يضم معرض ذكريات 3D وتورتة تفاعلية وهدية بمفاجأة وشعر ورسالة من القلب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
