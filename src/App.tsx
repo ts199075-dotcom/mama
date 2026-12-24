@@ -5,6 +5,7 @@ import { ArrowDown, Gift, Images, PartyPopper } from 'lucide-react';
 import { FAMILY_PHOTOS, type FamilyPhoto } from './data/photos';
 import { Navbar } from './components/Navbar';
 import { FloatingPetals } from './components/FloatingPetals';
+import { CroppedPhoto } from './components/CroppedPhoto';
 import { HeroScene3D } from './components/HeroScene3D';
 import { TributeSection } from './components/TributeSection';
 import { Gallery3DSection } from './components/Gallery3DSection';
@@ -90,16 +91,40 @@ export default function App() {
           id="hero"
           className="relative min-h-[100svh] flex items-center pt-20 pb-14 overflow-hidden bg-[#1C0D18]"
         >
-          <HeroScene3D />
+          {/* Subtle softly-blended photo of son & mom directly behind the 3D cross */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-[2%] w-[96%] sm:w-[76%] lg:w-[46%] flex items-center justify-center pointer-events-none z-0"
+          >
+            <div
+              className="w-full max-w-[560px] opacity-[0.34] saturate-[0.9]"
+              style={{
+                maskImage: 'radial-gradient(ellipse 68% 72% at 50% 44%, #000 30%, transparent 95%)',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 68% 72% at 50% 44%, #000 30%, transparent 95%)',
+              }}
+            >
+              <CroppedPhoto
+                photo={FAMILY_PHOTOS.find((p) => p.id === 'photo-church-altar') ?? FAMILY_PHOTOS[0]}
+                matchNativeRatio
+                priority
+                className="w-full"
+              />
+            </div>
+          </div>
+
+          <div className="absolute inset-0 z-[2] pointer-events-none">
+            <HeroScene3D />
+          </div>
 
           {/* Measured directional scrim ensuring razor-sharp WCAG contrast for RTL text */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-l from-[#1C0D18]/92 via-[#1C0D18]/60 to-[#1C0D18]/18 lg:from-[#1C0D18]/88 lg:via-[#1C0D18]/42 lg:to-transparent pointer-events-none"
+            className="absolute inset-0 z-[3] bg-gradient-to-l from-[#1C0D18]/94 via-[#1C0D18]/58 to-[#1C0D18]/18 lg:from-[#1C0D18]/90 lg:via-[#1C0D18]/42 lg:to-transparent pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1C0D18] to-transparent pointer-events-none"
+            className="absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-[#1C0D18] to-transparent pointer-events-none"
           />
 
           <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-8">
